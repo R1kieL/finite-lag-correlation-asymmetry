@@ -2,7 +2,7 @@
 
 import argparse
 from fractions import Fraction
-from math import log, pi, tan, tanh
+from math import factorial, log, pi, tan, tanh
 from pathlib import Path
 
 import numpy as np
@@ -95,17 +95,10 @@ def ring_checks():
     np.testing.assert_allclose([chi, c[0, 0], c[1, 1]], [expected, rho, rho], atol=1e-14)
     witness = projected_witness(p, basis)
     np.testing.assert_allclose(witness, abs(np.sin(frequency * lag)) / np.sinh(decay * lag))
+    raw_optimum = form_norm(c - c.T, 2 * np.eye(2) - c - c.T)
+    np.testing.assert_allclose(raw_optimum, abs(chi))
     np.testing.assert_allclose(microscopic_bound(q), frequency / decay)
     assert chi < 2 * chi / (1 + rho) < witness < frequency / decay
-
-    # Positive Poisson series, independent of the dense matrix exponential.
-    jump = np.eye(5) + q / 3
-    power, series, weight = np.eye(5), np.eye(5), 1.0
-    for k in range(1, 30):
-        power = power @ jump
-        weight *= 3 * lag / k
-        series += weight * power
-    np.testing.assert_allclose(np.exp(-3 * lag) * series, p, atol=2e-15, rtol=0)
 
     # Rational lower bound for P(0,2)/P(0,3), after cancelling exp(-3t).
     t = Fraction(1, 10)
@@ -113,6 +106,23 @@ def ring_checks():
     tail = x**3 / (6 * (1 - x / 4))
     lower = 2 * t**2 / (t**2 / 2 + tail)
     assert lower == Fraction(148, 73) and lower > 2
+
+    # Enclose exp(3t) P(0,j) by positive path weights. A +1 step has weight 2.
+    low = [Fraction(0) for _ in range(5)]
+    walks = [1, 0, 0, 0, 0]
+    for k in range(13):
+        coefficient = t**k / factorial(k)
+        low = [total + coefficient * weight for total, weight in zip(low, walks)]
+        walks = [2 * walks[(j - 1) % 5] + walks[(j + 1) % 5] for j in range(5)]
+    remainder = x**13 / factorial(13) / (1 - x / 14)
+    high = [total + remainder for total in low]
+    row = np.exp(-3 * lag) * np.array([float(value) for value in low])
+    np.testing.assert_allclose(np.stack([np.roll(row, i) for i in range(5)]), p,
+                               atol=2e-15, rtol=0)
+    # Positive chord currents and enough +1 current for the triangle decomposition.
+    assert low[2] > high[-2] and 2 * (low[1] - high[-1]) > high[2] - low[-2]
+    # Each chord of size j has log odds below j*log(2), j=1,2.
+    assert high[1] < 2 * low[-1] and high[2] < 4 * low[-2]
     ratio = log(p[0, 2] / p[0, 3]) / log(2)
     assert ratio > 1 and p[0, 1] > p[0, 4] and p[0, 2] > p[0, 3]
     j1, j2 = (p[0, 1] - p[0, 4]) / 5, (p[0, 2] - p[0, 3]) / 5
@@ -134,6 +144,10 @@ def ring_checks():
           f"exact probability-ratio lower bound={lower}")
     print("Microscopic affinity lower bounds " + ", ".join(f"{v:.5f}" for v in inferred)
           + f" (true affinity {5 * log(2):.5f}); triangle decomposition checked.")
+    log_odds1 = log(p[0, 1] / p[0, 4])
+    log_odds2 = log(p[0, 2] / p[0, 3])
+    print(f"Cycle affinities at t=0.1: triangle={log_odds1 + 2 * log_odds2:.8f}, "
+          f"nearest-neighbor={5 * log_odds1:.8f}, star={5 * log_odds2:.8f}.")
 
 
 def network_checks():
@@ -180,6 +194,14 @@ def network_checks():
             rescaled = probes[:, :2] @ np.array([[1.3, -0.4], [0.8, 2.0]])
             np.testing.assert_allclose(projected_witness(p, rescaled),
                                        projected_witness(p, probes[:, :2]), atol=1e-12)
+            variance = rescaled.T @ rescaled
+            lag = rescaled.T @ p @ rescaled
+            increment = 2 * variance - lag - lag.T
+            residual = variance - lag.T @ np.linalg.solve(variance, lag)
+            delta = variance - lag
+            np.testing.assert_allclose(increment - residual,
+                                       delta.T @ np.linalg.solve(variance, delta), atol=1e-12)
+            assert form_norm(lag - lag.T, increment) <= projected_witness(p, rescaled) + 1e-12
     # Detailed balance with nonuniform stationary weights.
     weights = np.array([0.1, 0.2, 0.3, 0.4])
     conductance = ring_generator(4, 0.1, 0.1)
@@ -188,6 +210,13 @@ def network_checks():
     for t in times:
         p = expm(t * g)
         np.testing.assert_allclose(p - p.T, 0, atol=1e-13)
+    # The class label varies across the stationary support, yet D_t is zero.
+    two_classes = np.kron(np.eye(2), np.array([[-1., 1.], [1., -1.]]))
+    p = expm(0.3 * two_classes)
+    class_label = np.array([1., 1., -1., -1.])
+    within_class = np.array([1., -1., 0., 0.])
+    np.testing.assert_allclose(p @ class_label, class_label, atol=1e-14, rtol=0)
+    assert within_class @ (within_class - p @ within_class) / 4 > 0
     print(f"{count} heterogeneous network-lag pairs (48 generators); "
           f"largest optimized finite / short-time sector={largest_sector_fraction:.8f}")
     print(f"Eight independent Duhamel quadratures: largest operator residual "

@@ -24,9 +24,9 @@ Ohga, Ito, and Kolchinsky conjectured that microscopic cycle affinities bound th
 \end{abstract}
 
 \section{The finite-lag question}
-Observations made at a finite interval give access to two-time correlations even when individual jumps are too fast to resolve. In a nonequilibrium steady state, exchanging the times assigned to two observables can change their correlation. The physical inference problem is to lower-bound the driving force in the underlying network from this difference. Ohga, Ito, and Kolchinsky established such a bound using correlation slopes at zero lag and formulated its finite-lag version as Eq.~(S38) of their Supplemental Material~\cite{oik}. A different finite-time bound involves affinities of the sampled transition matrix~\cite{vvs}.
+Two-time correlations can be measured even when individual jumps are too fast to resolve. How much microscopic driving does their time asymmetry require? Ohga, Ito, and Kolchinsky bounded the short-lag limit using initial correlation slopes and conjectured the finite-lag bound in Eq.~(S38) of their Supplemental Material~\cite{oik}. Van Vu, Vo, and Saito derived a bound in terms of sampled cycles and proposed comparing their maximal affinity with the microscopic maximum~\cite[Eq.~(14) and note~68]{vvs}. We apply the microscopic bound directly to the propagator. Related finite-lag inference by Raux, Maier, and Seifert bounds the entropy production rate~\cite{raux}.
 
-Let \(Q\) be a row generator on a finite state space, with stationary law \(\pi\), and \(P_t=e^{tQ}\). We first take the chain to be irreducible. For real state observables write
+Let \(Q\) be a row generator on a finite state space, with stationary law \(\pi\) and \(P_t=e^{tQ}\). For real state observables write
 \[
   \ip{a}{b}=\sum_i\pi_i a_i b_i,\qquad
   C_{ba}(t)=\mathbb E_\pi[b(X_t)a(X_0)]=\ip{a}{P_t b}.
@@ -37,7 +37,7 @@ The autocorrelation decrement and normalized asymmetry are invariant under cente
  \chi_t(a,b)=\frac{C_{ba}(t)-C_{ab}(t)}{2\sqrt{D_t(a)D_t(b)}}.
  \label{eq:chi}
 \end{equation}
-Here \(2D_t(a)=\mathbb E_\pi[(a(X_t)-a(X_0))^2]\), which is positive for a nonconstant \(a\) and \(t>0\). For a simple directed cycle \(c\) with \(n_c\ge3\) vertices let \(\F_c=\sum_{(i,j)\in c}\log(q_{ij}/q_{ji})\), the dimensionless affinity for one traversal. A missing reverse rate gives \(+\infty\) for a cycle with all forward rates positive. Put
+Here \(2D_t(a)=\mathbb E_\pi[(a(X_t)-a(X_0))^2]\), positive for a nonconstant \(a\) in an irreducible chain at \(t>0\). For a simple directed cycle \(c\) with \(n_c\ge3\) vertices let \(\F_c=\sum_{(i,j)\in c}\log(q_{ij}/q_{ji})\), the dimensionless affinity for one traversal. A missing reverse rate gives \(+\infty\) for a cycle with all forward rates positive. Put
 \begin{equation}
  \B=\max_c \cot(\pi/n_c)\tanh\!\left(\frac{|\F_c|}{2n_c}\right),
  \qquad
@@ -47,7 +47,7 @@ Here \(2D_t(a)=\mathbb E_\pi[(a(X_t)-a(X_0))^2]\), which is positive for a nonco
 Both maxima are assigned zero on an acyclic undirected support.
 
 \begin{theorem}\label{thm:main}
-For every \(t>0\) and every pair of nonconstant real state observables,
+In an irreducible chain, all nonconstant real observables \(a,b\) satisfy, for every \(t>0\),
 \begin{equation}
   |\chi_t(a,b)|\ \le\ \B\ \le\ \frac{\F_{\max}}{2\pi}.
   \label{eq:result}
@@ -94,7 +94,7 @@ For centered \(f\), \(H_t(f)\) is the stationary mean conditional variance of \(
 \end{equation}
 gives \(H_t(f)\le 2D_t(f)\). Equations~\eqref{eq:chi} and \eqref{eq:defect} yield \(|\chi_t|\le K_0\). Finally, \(\tanh x\le x\) and \(\tan y\ge y\) for \(x\ge0\) and \(0<y<\pi/2\) give the second inequality of Eq.~\eqref{eq:result}. \hfill\(\square\)
 
-For a stationary mixture of closed communicating classes the same proof applies on the support of \(\pi\). The short-time constant is bounded by the largest class constant by weighted Cauchy--Schwarz, and zero-energy observables are constant along stationary trajectories. The unnormalized inequality~\eqref{eq:defect} includes those observables. The argument applies to nonnormal and defective generators as well.
+At detailed balance \(Q=Q^*\), so Eq.~\eqref{eq:duhamel} gives \(P_t=P_t^*\) at every lag. For a stationary mixture of closed classes, weighted Cauchy--Schwarz bounds the short-time constant by the largest class constant (zero on a singleton). For \(t>0\), \(D_t(f)>0\) exactly when \(f\) varies within at least one class of positive stationary mass. Apply Eq.~\eqref{eq:chi} when both decrements are positive. Equation~\eqref{eq:defect} also covers vanishing decrements.
 
 \paragraph{Autocorrelation refinement.}
 Let \(f\) be centered, \(V_f=C_{ff}(0)>0\), and \(\rho_f(t)=C_{ff}(t)/V_f\). Projecting \(P_t f\) onto \(f\) gives \(\nn{P_t f}^2\ge V_f\rho_f(t)^2\). With \(D_t(f)=V_f(1-\rho_f(t))\), Eq.~\eqref{eq:defect} yields
@@ -127,7 +127,11 @@ The irreducible finite chain has a strictly positive \(P_t\) for \(t>0\), so con
  \ \le\ K_0\ \le\ \B ,
  \label{eq:matrix}
 \end{equation}
-where \(\|\cdot\|_2\) is the largest singular value. Adding probes enlarges the pairs available to the maximization and increases the norm of the projected prediction \(\Pi_U P_t Ux\) for each old probe. Both changes can only increase the inferred lower bound. Redundant probes can be removed before forming \(V^{-1}\). These statements concern population covariances.
+Here \(\|\cdot\|_2\) is the largest singular value. Optimizing the raw ratio~\eqref{eq:chi} over the same probes uses the increment covariance \(M=2V-C-C^{\mathsf T}\) in place of \(G\). Their difference is the positive semidefinite matrix
+\[
+ M-G=(V-C)^{\mathsf T}V^{-1}(V-C)\succeq0 .
+\]
+Thus the residual covariance in Eq.~\eqref{eq:matrix} can give a strictly larger lower bound. Adding probes enlarges the set of pairs and increases the norm of each old probe's projected prediction, so the bound can only improve. Remove redundant probes before inverting \(V\). All covariances here are population values.
 
 \begin{figure}[!ht]
  \centering
@@ -145,14 +149,14 @@ With the five-site topology known, inversion of Eq.~\eqref{eq:affinity} gives \(
 
 \newpage
 \section{Winding of a sampled cycle}
-Take a homogeneous five-state ring with clockwise and counterclockwise rates \(p>q>0\). The sampled cycle \(0,2,4,1,3,0\) has affinity \(\F_\star(t)\) equal to five times the log probability ratio for its \(+2\) and \(-2\) chords. The shortest paths give
+On a homogeneous five-state ring with clockwise and reverse rates \(p>q>0\), the cycle \(0,2,4,1,3,0\) has affinity \(\F_\star(t)\) equal to five times the log ratio of the \(+2\) and \(-2\) chord probabilities. Its shortest paths give
 \begin{equation}
  (P_t)_{0,2}=\tfrac12p^2t^2+O(t^3),\qquad
  (P_t)_{0,3}=\tfrac12q^2t^2+O(t^3),\qquad
  \lim_{t\downarrow0}\frac{\F_\star(t)}{\F}=2,\quad \F=5\log(p/q).
  \label{eq:star}
 \end{equation}
-Five two-site displacements wind twice around the microscopic ring. At short lags the \(+1\) and \(+2\) currents are both positive and translation invariant, so their two directed five-cycles form a uniform current decomposition.
+Five two-site steps wind twice around the ring. At short lags the positive, translation-invariant \(+1\) and \(+2\) currents form two directed five-cycles in a uniform current decomposition.
 
 At \(p=2,\ q=1,\ t=1/10\), cancel \(e^{-3t}\) from \(P_t=e^{-3t}\exp[t(2S+S^{-1})]\), where \(S\) is the clockwise shift. The numerator is at least \(2t^2\). The nonnegative jump matrix has row sum three, bounding the denominator by \(t^2/2+\sum_{k\ge3}(3t)^k/k!\). Successive tail terms have ratio at most \(3t/4\), giving
 \[
@@ -160,18 +164,23 @@ At \(p=2,\ q=1,\ t=1/10\), cancel \(e^{-3t}\) from \(P_t=e^{-3t}\exp[t(2S+S^{-1}
  \ \ge\ \frac{2t^2}{t^2/2+(3t)^3/[6(1-3t/4)]}
  =\frac{148}{73}>2.
 \]
-At this lag direct exponentiation gives \(\F_\star/\F\approx1.6714210\). More generally, with \(n=2d+1\) sites, the step \(+d\) visits every site before closing because \(\gcd(d,2d+1)=1\). Each chord has a unique shortest path of \(d\) nearest-neighbor jumps in either orientation. The two leading probabilities are \(p^dt^d/d!\) and \(q^dt^d/d!\), so the sampled-to-microscopic affinity ratio tends to \(d\). Even at fixed microscopic affinity, one may choose \(p/q=\exp(\F/n)\) and then take \(t\downarrow0\) at each \(n\). Such long chord events have probability of order \(t^d\).
+Here \(\F_\star/\F\approx1.6714210\). On \(n=2d+1\) sites, \(\gcd(d,n)=1\), so \(+d\) generates a simple cycle of length \(n\). Its forward and reverse chords have leading probabilities \(p^dt^d/d!\) and \(q^dt^d/d!\). These probabilities vanish as \(t\downarrow0\) at fixed \(n\), and the ratio of cycle affinities tends to \(d\). Choosing \(p/q=e^{\F/n}\) keeps the microscopic affinity fixed across sizes.
 
-Liang and Pigolotti~\cite{lp} gave a multicyclic example exceeding the largest microscopic affinity. Their Eq.~(23) bounds a sampled cycle by the sum of absolute microscopic affinities. On a single ring that sum is \(\F\), so Eq.~\eqref{eq:star} violates the unrestricted statement. In their Eq.~(25), reversing an excursion across observation times can change a prescribed intermediate state. Bauer, Seifert, and van der Meer impose a four-vertex restriction~\cite[Sec.~4.2]{bauer}, outside the scope of this example.
+Figure~4 of Liang and Pigolotti~\cite{lp} samples a four-vertex cycle in a five-state butterfly network. Their Eq.~(23) bounds a sampled cycle by the sum of absolute microscopic affinities. On a single ring that sum is \(\F\), so Eq.~\eqref{eq:star} violates the unrestricted statement. In their Eq.~(25), reversing an excursion across observation times can change a prescribed intermediate state. Five sites give the first amplification in our odd-ring family. The four-state network comparison in Sec.~4.2 of Bauer, Seifert, and van der Meer~\cite{bauer} remains a separate question.
 
-The decomposition matters for note~68 of Ref.~\cite{vvs}. Write \(J_j=[(P_t)_{0,j}-(P_t)_{0,-j}]/5\). Each of the five translated triangles with steps \((2,2,1)\) can carry \(J_2/2\), leaving \(J_1-J_2/2>0\) on the nearest-neighbor cycle at short lags. Indeed \(J_1\) is of order \(t\) and \(J_2\) of order \(t^2\). This second admissible decomposition omits the star. The correlation theorem is independent of the decomposition.
+The choice of current decomposition matters for note~68 of Ref.~\cite{vvs}. Let \(h_j=(P_t)_{0,j}\), \(J_j=(h_j-h_{-j})/5\), \(r=p/q\). The five translated triangles with steps \((2,2,1)\) can each carry \(J_2/2\), leaving \(J_1-J_2/2>0\) on the nearest-neighbor cycle since \(J_1\) is of order \(t\) and \(J_2\) of order \(t^2\). For \(j=1,2\), lifted paths of net displacement \(j\) cancel with their reverses in \(h_j-r^jh_{-j}\). The first surviving paths have displacement \(j-5\), giving
+\[
+ h_j-r^jh_{-j}=(q^{5-j}-r^jp^{5-j})\,t^{5-j}/(5-j)!+O(t^{6-j})<0
+\]
+for sufficiently small \(t>0\). The triangles and nearest-neighbor cycle then lie below \(\F\), and the star exceeds it. A bound on the maximal sampled affinity by \(\F_{\max}\) would give the affinity-per-radian bound via Ref.~\cite[Eq.~(14)]{vvs}. Equation~\eqref{eq:affinity} also depends on cycle lengths.
 
 \small
 \begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{oik} N. Ohga, S. Ito, and A. Kolchinsky, Thermodynamic bound on the asymmetry of cross-correlations, \href{https://doi.org/10.1103/PhysRevLett.131.077101}{Phys. Rev. Lett. \textbf{131}, 077101 (2023)}. \href{https://arxiv.org/pdf/2303.13116\#page=12}{Supplemental Material, Sec.~C, Eqs.~(S37)--(S39)}.
 \bibitem{vvs} T. Van Vu, V. T. Vo, and K. Saito, Dissipation, quantum coherence, and asymmetry of finite-time cross-correlations, \href{https://doi.org/10.1103/PhysRevResearch.6.013273}{Phys. Rev. Research \textbf{6}, 013273 (2024)}, Eq.~(14), note~68, and Appendix~A.
+\bibitem{raux} P. Raux, A. M. Maier, and U. Seifert, Lower bounds on entropy production from dynamical correlation functions, \href{https://doi.org/10.1103/h28h-g7g7}{Phys. Rev. E \textbf{114}, 054139 (2026)}.
 \bibitem{az} Yu. Arlinski\u{\i} and V. Zagrebnov, Numerical range and quasi-sectorial contractions, \href{https://doi.org/10.1016/j.jmaa.2010.01.036}{J. Math. Anal. Appl. \textbf{366}, 33--43 (2010)}. \href{https://arxiv.org/abs/0810.3072}{Preprint}.
 \bibitem{lp} S. Liang and S. Pigolotti, Thermodynamic bounds on time-reversal asymmetry, \href{https://doi.org/10.1103/PhysRevE.108.L062101}{Phys. Rev. E \textbf{108}, L062101 (2023)}, Eqs.~(23)--(25).
-\bibitem{bauer} M. T. Bauer, U. Seifert, and J. van der Meer, Stroboscopic measurements in Markov networks: exact generator reconstruction vs.\ thermodynamic inference, \href{https://doi.org/10.1088/1751-8121/adbc52}{J. Phys. A \textbf{58}, 125001 (2025)}.
+\bibitem{bauer} M. T. Bauer, U. Seifert, and J. van der Meer, Stroboscopic measurements in Markov networks: exact generator reconstruction vs.\ thermodynamic inference, \href{https://doi.org/10.1088/1751-8121/adbc52}{J. Phys. A \textbf{58}, 125001 (2025)}. \href{https://arxiv.org/html/2412.15642v2\#S4.SS2}{Open text, Sec.~4.2}.
 \end{thebibliography}
 \end{document}
