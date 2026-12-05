@@ -36,7 +36,7 @@ This unsigned working manuscript and its verification code were developed with A
 
 [![Reproduce paper](https://github.com/R1kieL/finite-lag-correlation-asymmetry/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/finite-lag-correlation-asymmetry/actions/workflows/reproduce.yml?query=branch%3Amain)
 
-**Manuscript.** *Cycle affinities bound correlation asymmetry at every time lag* (2026). AI-assisted working manuscript, v0.2. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/finite-lag-correlation-asymmetry/blob/v0.2/output/pdf/finite_lag.pdf)
+**Manuscript.** *Cycle affinities bound correlation asymmetry at every time lag* (2026). AI-assisted working manuscript, v0.2. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/finite-lag-correlation-asymmetry/blob/v0.2/output/pdf/finite_lag.pdf) · [Manuscript BibTeX](CITATION.bib)
 
 **Code.** GitHub’s **Cite this repository** exports the citation for the v0.2 verification code, credited to R1kieL. [Machine-readable citation](CITATION.cff)
 
