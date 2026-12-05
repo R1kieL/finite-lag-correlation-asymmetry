@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "Reproduction code for Cycle affinities bound correlation asymmetry at every time lag"
+message: >-
+  This reference credits the versioned research code. For the unsigned working
+  manuscript, use the title-first reference in the README.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.2"
+date-released: "2026-12-03"
+commit: "34ed98ea412fce521d64bfc4b146b91a71f28d54"
+repository-code: "https://github.com/R1kieL/finite-lag-correlation-asymmetry"
+url: "https://github.com/R1kieL/finite-lag-correlation-asymmetry/tree/v0.2"
+license: MIT
+keywords:
+  - "Markov jump processes"
+  - "stochastic thermodynamics"
+abstract: >-
+  AI-assisted numerical verification code accompanying the working manuscript.
+  R1kieL maintains the repository. The manuscript and its original figures
+  are available under CC BY 4.0.

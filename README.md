@@ -32,6 +32,16 @@ The five-state construction concerns unrestricted sampled cycles and an explicit
 
 This unsigned working manuscript and its verification code were developed with AI assistance.
 
+## Citation and automated verification
+
+[![Reproduce paper](https://github.com/R1kieL/finite-lag-correlation-asymmetry/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/finite-lag-correlation-asymmetry/actions/workflows/reproduce.yml?query=branch%3Amain)
+
+**Manuscript.** *Cycle affinities bound correlation asymmetry at every time lag* (2026). AI-assisted working manuscript, v0.2. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/finite-lag-correlation-asymmetry/blob/v0.2/output/pdf/finite_lag.pdf)
+
+**Code.** GitHub’s **Cite this repository** exports the citation for the v0.2 verification code, credited to R1kieL. [Machine-readable citation](CITATION.cff)
+
+On pushes to `main` and on pull requests, Actions runs the numerical checks, regenerates the vector figure, and compiles the paper from source. It compares the extracted text and every page rendered at 96 dpi with the committed PDF. A successful run provides the rebuilt manuscript, its SHA-256 checksum and the build environment for 30 days. The versioned PDF above remains available independently of these runs.
+
 ## License
 
 The manuscript, its LaTeX source, original figures, and documentation are licensed under CC BY 4.0, with attribution to R1kieL. The Python verification and figure-generation code is licensed under the MIT License. [Full license terms](LICENSE)
